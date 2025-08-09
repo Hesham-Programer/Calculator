@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<form method="post">
+  {% csrf_token %}
+  <div>
+    <button type="submit" name="back">Back</button>
+    <span>Calculator History</span>
+  </div>
+  {% for i in history %}
+    <span>{{ i }}</span>
+    <hr>
+  {% endfor %}
+
+</form>
+</body>
+</html>

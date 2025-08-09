@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+</head>
+<body>
+<h1>Welcome to my Calculator</h1>
+<form action="" method="post">
+  {% csrf_token %}
+  <input type="text" name="input" value="{{ data }}" readonly>
+  <button type="submit" name="history">Show History</button>
+  <div>
+    {% for i in "123" %}
+      <button name="symbols-numbers" value="{{ i }}" type="submit">{{ i }}</button>
+    {% endfor %}
+    <button name="symbols-numbers" type="submit" value="+">+</button>
+  </div>
+  <div>
+    {% for i in "456" %}
+      <button name="symbols-numbers" value="{{ i }}" type="submit">{{ i }}</button>
+    {% endfor %}
+    <button name="symbols-numbers" type="submit" value="-">-</button>
+  </div>
+  <div>
+    {% for i in "789" %}
+      <button name="symbols-numbers" value="{{ i }}" type="submit">{{ i }}</button>
+    {% endfor %}
+    <button name="symbols-numbers" type="submit" value="*">&times;</button>
+  </div>
+  <div>
+    {% for sign in "(0)/" %}
+      <button type="submit" name="symbols-numbers" value="{{ sign }}">{{ sign }}</button>
+    {% endfor %}
+  </div>
+  <div>
+    {% for function in "C=D" %}
+      <button name="function" type="submit" value="{{ function }}">{{ function }}</button>
+    {% endfor %}
+  </div>
+</form>
+</body>
+</html>
